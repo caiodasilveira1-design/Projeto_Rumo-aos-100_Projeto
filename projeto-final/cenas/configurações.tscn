@@ -1,18 +1,190 @@
 [gd_scene format=3 uid="uid://bngfg72m1mude"]
 
 [ext_resource type="Script" uid="uid://dfvtyaibswb1f" path="res://scripts/configurações.gd" id="1_conf"]
-[ext_resource type="Texture2D" path="res://imagens/configurações.png" id="2_fundo"]
+[ext_resource type="Texture2D" uid="uid://b0sapugcxx4h7" path="res://imagens/Menu inicial.png" id="2_fundo"]
+[ext_resource type="Texture2D" uid="uid://by2cyqetg6toa" path="res://imagens/bolinha_slider.png" id="3_bolinha"]
+[ext_resource type="Texture2D" uid="uid://b2s1f48iux41r" path="res://imagens/bolinha_slider_hover.png" id="4_bolinha_hover"]
 
-[node name="configurações" type="Control"]
+[sub_resource type="StyleBoxEmpty" id="SB_foco"]
+
+[sub_resource type="StyleBoxFlat" id="SB_acao_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.69288, 0.2784, 0.2652, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.973, 0.875, 0.659, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="SB_acao_normal"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.651, 0.18, 0.165, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="SB_acao_pressed"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.5208, 0.144, 0.132, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.973, 0.875, 0.659, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="SB_area"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+bg_color = Color(0.651, 0.18, 0.165, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="SB_trilho"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+bg_color = Color(0.74235, 0.67, 0.62588, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="SB_painel"]
+content_margin_left = 42.0
+content_margin_top = 28.0
+content_margin_right = 42.0
+content_margin_bottom = 28.0
+bg_color = Color(0.99, 0.95, 0.86, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.427, 0.267, 0.169, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="Theme" id="Theme_conf"]
+Button/colors/font_color = Color(0.973, 0.875, 0.659, 1)
+Button/colors/font_focus_color = Color(0.973, 0.875, 0.659, 1)
+Button/colors/font_hover_color = Color(0.973, 0.875, 0.659, 1)
+Button/colors/font_hover_pressed_color = Color(0.973, 0.875, 0.659, 1)
+Button/colors/font_pressed_color = Color(0.973, 0.875, 0.659, 1)
+Button/font_sizes/font_size = 28
+Button/styles/focus = SubResource("SB_foco")
+Button/styles/hover = SubResource("SB_acao_hover")
+Button/styles/normal = SubResource("SB_acao_normal")
+Button/styles/pressed = SubResource("SB_acao_pressed")
+GridContainer/constants/h_separation = 28
+GridContainer/constants/v_separation = 12
+HBoxContainer/constants/separation = 12
+HSlider/icons/grabber = ExtResource("3_bolinha")
+HSlider/icons/grabber_highlight = ExtResource("4_bolinha_hover")
+HSlider/styles/grabber_area = SubResource("SB_area")
+HSlider/styles/grabber_area_highlight = SubResource("SB_area")
+HSlider/styles/slider = SubResource("SB_trilho")
+Label/colors/font_color = Color(0.427, 0.267, 0.169, 1)
+Label/font_sizes/font_size = 28
+PanelContainer/styles/panel = SubResource("SB_painel")
+VBoxContainer/constants/separation = 16
+
+[sub_resource type="StyleBoxFlat" id="SB_opcao_normal"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.99, 0.95, 0.86, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.427, 0.267, 0.169, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="SB_opcao_pressed"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.651, 0.18, 0.165, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.427, 0.267, 0.169, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="SB_opcao_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9306, 0.893, 0.8084, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.651, 0.18, 0.165, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="SB_opcao_hover_pressed"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.69288, 0.2784, 0.2652, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.427, 0.267, 0.169, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tamanho"]
+
+[node name="configurações" type="Control" unique_id=1863947901]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_conf")
 script = ExtResource("1_conf")
 
-[node name="Fundo" type="TextureRect" parent="."]
+[node name="Fundo" type="TextureRect" parent="." unique_id=329248770]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,4 +194,225 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_fundo")
 expand_mode = 1
-stretch_mode = 6
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=2115184019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="Centro" unique_id=1666398594]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Centro/Painel" unique_id=856544612]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Coluna" unique_id=808134788]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.651, 0.18, 0.165, 1)
+theme_override_font_sizes/font_size = 46
+text = "Configurações"
+horizontal_alignment = 1
+
+[node name="Grade" type="GridContainer" parent="Centro/Painel/Coluna" unique_id=1471494423]
+layout_mode = 2
+columns = 2
+
+[node name="TamanhoLabel" type="Label" parent="Centro/Painel/Coluna/Grade" unique_id=1690129626]
+layout_mode = 2
+text = "Tamanho dos botões"
+vertical_alignment = 1
+
+[node name="TamanhoOpcoes" type="HBoxContainer" parent="Centro/Painel/Coluna/Grade" unique_id=1209962407]
+layout_mode = 2
+
+[node name="Pequeno" type="Button" parent="Centro/Painel/Coluna/Grade/TamanhoOpcoes" unique_id=589843525]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_styles/normal = SubResource("SB_opcao_normal")
+theme_override_styles/pressed = SubResource("SB_opcao_pressed")
+theme_override_styles/hover = SubResource("SB_opcao_hover")
+theme_override_styles/hover_pressed = SubResource("SB_opcao_hover_pressed")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tamanho")
+text = "Pequeno"
+
+[node name="Medio" type="Button" parent="Centro/Painel/Coluna/Grade/TamanhoOpcoes" unique_id=580666598]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_styles/normal = SubResource("SB_opcao_normal")
+theme_override_styles/pressed = SubResource("SB_opcao_pressed")
+theme_override_styles/hover = SubResource("SB_opcao_hover")
+theme_override_styles/hover_pressed = SubResource("SB_opcao_hover_pressed")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tamanho")
+text = "Médio"
+
+[node name="Grande" type="Button" parent="Centro/Painel/Coluna/Grade/TamanhoOpcoes" unique_id=2093027991]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_styles/normal = SubResource("SB_opcao_normal")
+theme_override_styles/pressed = SubResource("SB_opcao_pressed")
+theme_override_styles/hover = SubResource("SB_opcao_hover")
+theme_override_styles/hover_pressed = SubResource("SB_opcao_hover_pressed")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tamanho")
+text = "Grande"
+
+[node name="MusicaLabel" type="Label" parent="Centro/Painel/Coluna/Grade" unique_id=372905268]
+layout_mode = 2
+text = "Volume da música"
+vertical_alignment = 1
+
+[node name="Musica" type="HBoxContainer" parent="Centro/Painel/Coluna/Grade" unique_id=1322349017]
+layout_mode = 2
+
+[node name="Menos" type="Button" parent="Centro/Painel/Coluna/Grade/Musica" unique_id=1006772636]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "−"
+
+[node name="Slider" type="HSlider" parent="Centro/Painel/Coluna/Grade/Musica" unique_id=1109027703]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+step = 5.0
+value = 80.0
+
+[node name="Mais" type="Button" parent="Centro/Painel/Coluna/Grade/Musica" unique_id=2085844984]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "+"
+
+[node name="Porcentagem" type="Label" parent="Centro/Painel/Coluna/Grade/Musica" unique_id=162498952]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "80%"
+vertical_alignment = 1
+
+[node name="EfeitosLabel" type="Label" parent="Centro/Painel/Coluna/Grade" unique_id=1993122569]
+layout_mode = 2
+text = "Volume dos efeitos"
+vertical_alignment = 1
+
+[node name="Efeitos" type="HBoxContainer" parent="Centro/Painel/Coluna/Grade" unique_id=446036737]
+layout_mode = 2
+
+[node name="Menos" type="Button" parent="Centro/Painel/Coluna/Grade/Efeitos" unique_id=1280403966]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "−"
+
+[node name="Slider" type="HSlider" parent="Centro/Painel/Coluna/Grade/Efeitos" unique_id=661020248]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+step = 5.0
+value = 80.0
+
+[node name="Mais" type="Button" parent="Centro/Painel/Coluna/Grade/Efeitos" unique_id=779820953]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "+"
+
+[node name="Porcentagem" type="Label" parent="Centro/Painel/Coluna/Grade/Efeitos" unique_id=1978811722]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "80%"
+vertical_alignment = 1
+
+[node name="SonsLabel" type="Label" parent="Centro/Painel/Coluna/Grade" unique_id=245484714]
+layout_mode = 2
+text = "Sons"
+vertical_alignment = 1
+
+[node name="Sons" type="Button" parent="Centro/Painel/Coluna/Grade" unique_id=1858216251]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_styles/normal = SubResource("SB_opcao_normal")
+theme_override_styles/pressed = SubResource("SB_opcao_pressed")
+theme_override_styles/hover = SubResource("SB_opcao_hover")
+theme_override_styles/hover_pressed = SubResource("SB_opcao_hover_pressed")
+toggle_mode = true
+text = "Ligados"
+
+[node name="TelaCheiaLabel" type="Label" parent="Centro/Painel/Coluna/Grade" unique_id=635138377]
+layout_mode = 2
+text = "Tela cheia"
+vertical_alignment = 1
+
+[node name="TelaCheia" type="Button" parent="Centro/Painel/Coluna/Grade" unique_id=479098034]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.427, 0.267, 0.169, 1)
+theme_override_styles/normal = SubResource("SB_opcao_normal")
+theme_override_styles/pressed = SubResource("SB_opcao_pressed")
+theme_override_styles/hover = SubResource("SB_opcao_hover")
+theme_override_styles/hover_pressed = SubResource("SB_opcao_hover_pressed")
+toggle_mode = true
+text = "Desligada"
+
+[node name="Rodape" type="HBoxContainer" parent="Centro/Painel/Coluna" unique_id=1037427807]
+layout_mode = 2
+alignment = 1
+
+[node name="Restaurar" type="Button" parent="Centro/Painel/Coluna/Rodape" unique_id=173804909]
+custom_minimum_size = Vector2(270, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Restaurar padrão"
+
+[node name="Voltar" type="Button" parent="Centro/Painel/Coluna/Rodape" unique_id=387742311]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Voltar"
+
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/TamanhoOpcoes/Pequeno" to="." method="_tamanho_pequeno"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/TamanhoOpcoes/Medio" to="." method="_tamanho_medio"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/TamanhoOpcoes/Grande" to="." method="_tamanho_grande"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/Musica/Menos" to="." method="_musica_menos"]
+[connection signal="value_changed" from="Centro/Painel/Coluna/Grade/Musica/Slider" to="." method="_volume_musica"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/Musica/Mais" to="." method="_musica_mais"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/Efeitos/Menos" to="." method="_efeitos_menos"]
+[connection signal="value_changed" from="Centro/Painel/Coluna/Grade/Efeitos/Slider" to="." method="_volume_efeitos"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Grade/Efeitos/Mais" to="." method="_efeitos_mais"]
+[connection signal="toggled" from="Centro/Painel/Coluna/Grade/Sons" to="." method="_sons"]
+[connection signal="toggled" from="Centro/Painel/Coluna/Grade/TelaCheia" to="." method="_tela_cheia"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Rodape/Restaurar" to="." method="_restaurar"]
+[connection signal="pressed" from="Centro/Painel/Coluna/Rodape/Voltar" to="." method="_voltar"]

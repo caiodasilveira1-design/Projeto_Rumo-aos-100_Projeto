@@ -104,12 +104,13 @@ text = "Progresso"
 
 [node name="Label" type="Label" parent="." unique_id=866734469]
 layout_mode = 0
-offset_left = -181.1368
-offset_top = -423.54617
-offset_right = 233.8632
-offset_bottom = -218.54617
+offset_left = -510.11316
+offset_top = -434.60895
+offset_right = 502.88684
+offset_bottom = -229.60895
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 150
-text = "Titulo"
+text = "Rumo aos 100"
 
 [connection signal="pressed" from="botao jogos" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="configuracoes" to="." method="_on_configuracoes_pressed"]

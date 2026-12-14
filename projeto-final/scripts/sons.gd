@@ -55,6 +55,8 @@ const INTERVALO_MINIMO := 0.08
 const TRANSICAO_MUSICA := 1.2
 const QUANTIDADE_DE_CANAIS := 6
 const SILENCIO_DB := -40.0
+## Tempo (segundos) para o áudio soltar os sons parados antes de fechar o jogo.
+const ESPERA_PARA_SAIR := 0.15
 
 var musica_atual: String = ""
 
@@ -87,9 +89,9 @@ func _ready() -> void:
 	_ao_trocar_cena.call_deferred(get_tree().current_scene)
 
 
-## Ao fechar a janela: primeiro para todos os sons e só fecha no quadro
-## seguinte. O servidor de áudio só solta um som parado no próximo quadro; se
-## o jogo fechar com a música tocando, o Godot avisa "leaked at exit".
+## Ao fechar a janela: primeiro para todos os sons e só fecha um instante
+## depois. O servidor de áudio só solta um som parado na próxima mixagem; se
+## o jogo fechar com algum som tocando, o Godot avisa "leaked at exit".
 func _notification(o_que: int) -> void:
 	if o_que == NOTIFICATION_WM_CLOSE_REQUEST:
 		sair()
@@ -98,8 +100,7 @@ func _notification(o_que: int) -> void:
 ## Fecha o jogo sem deixar sons tocando. Use no lugar de get_tree().quit().
 func sair() -> void:
 	parar_tudo()
-	await get_tree().process_frame
-	await get_tree().process_frame
+	await get_tree().create_timer(ESPERA_PARA_SAIR, true, false, true).timeout
 	get_tree().quit()
 
 

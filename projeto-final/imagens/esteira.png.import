@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d05iqt0821g61"
-path="res://.godot/imported/esteira.png-957f103827c493f811926bd1567d40d8.ctex"
+path="res://.godot/imported/esteira.png-8da9251082842356122444a04bc6daac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imagens do chat/esteira.png"
-dest_files=["res://.godot/imported/esteira.png-957f103827c493f811926bd1567d40d8.ctex"]
+source_file="res://imagens/esteira.png"
+dest_files=["res://.godot/imported/esteira.png-8da9251082842356122444a04bc6daac.ctex"]
 
 [params]
 

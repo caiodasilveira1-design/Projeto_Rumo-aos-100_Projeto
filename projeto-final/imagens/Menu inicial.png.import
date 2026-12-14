@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgon6w37mulrk"
-path="res://.godot/imported/Estudo Aconchegante para Grandes Ideias.png-9f0b01098dde91bd9dae4a05eff89ee8.ctex"
+uid="uid://b0sapugcxx4h7"
+path="res://.godot/imported/Menu inicial.png-63abfd3572a8daa2c6f2fb08c0888606.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://imagens do chat/Estudo Aconchegante para Grandes Ideias.png"
-dest_files=["res://.godot/imported/Estudo Aconchegante para Grandes Ideias.png-9f0b01098dde91bd9dae4a05eff89ee8.ctex"]
+source_file="res://imagens/Menu inicial.png"
+dest_files=["res://.godot/imported/Menu inicial.png-63abfd3572a8daa2c6f2fb08c0888606.ctex"]
 
 [params]
 

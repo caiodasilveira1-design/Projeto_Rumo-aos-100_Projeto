@@ -1,19 +1,24 @@
-[gd_scene format=3 uid="uid://c1uivh6ayls2w"]
+[gd_scene format=3 uid="uid://u4h2onbii62k"]
 
-[ext_resource type="Texture2D" uid="uid://d05iqt0821g61" path="res://imagens do chat/esteira.png" id="1_hhedt"]
+[ext_resource type="Texture2D" path="res://imagens do chat/esteira.png" id="1_hhedt"]
 [ext_resource type="Script" uid="uid://foa11y365ov7" path="res://scripts/esteira.gd" id="2_ls025"]
 
-[node name="esteira" type="Sprite2D" unique_id=2048948155]
-position = Vector2(574, 324.25)
-scale = Vector2(0.6901914, 0.68916047)
-texture = ExtResource("1_hhedt")
+[node name="esteira" type="Control" unique_id=469334382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("2_ls025")
 
-[node name="voltar" type="Button" parent="." unique_id=1735839233]
-offset_left = 512.66895
-offset_top = 318.16147
-offset_right = 567.66895
-offset_bottom = 349.16147
-text = "Voltar"
-
-[connection signal="pressed" from="voltar" to="." method="_on_voltar_pressed"]
+[node name="Fundo" type="TextureRect" parent="." unique_id=1287792584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_hhedt")
+expand_mode = 1

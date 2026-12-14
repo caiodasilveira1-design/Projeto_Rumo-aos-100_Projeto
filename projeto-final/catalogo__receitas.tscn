@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://b6ug7qdqykgu7"]
+
+[ext_resource type="Script" uid="uid://dk3yg34jyu6jp" path="res://scripts/CatalogooReceitas.gd" id="1_inull"]
+[ext_resource type="Texture2D" path="res://imagens do chat/livro de receitas.png" id="2_ddav3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlxxy"]
+bg_color = Color(0.6509804, 0.18039216, 0.16470589, 1)
+border_color = Color(0.42745098, 0.26666668, 0.16862746, 1)
+border_blend = true
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 13
+
+[node name="Catalogo  Receitas" type="Control" unique_id=636290605]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_inull")
+
+[node name="Livro" type="TextureRect" parent="." unique_id=652531984]
+layout_mode = 0
+offset_right = 1174.0
+offset_bottom = 661.0
+texture = ExtResource("2_ddav3")
+expand_mode = 3
+
+[node name="ListaReceitas" type="VBoxContainer" parent="." unique_id=79231910]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 88.0
+offset_right = 545.0
+offset_bottom = 445.0
+theme_override_constants/separation = 50
+
+[node name="Salada" type="Button" parent="ListaReceitas" unique_id=1348967361]
+custom_minimum_size = Vector2(50, 45)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_hover_color = Color(0.9722312, 0.7542833, 0.7682782, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.76015854, 0.8038238, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.69411767, 0.4, 0.32156864, 1)
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "Salada Colorida"
+
+[node name="Sopa" type="Button" parent="ListaReceitas" unique_id=1580526762]
+custom_minimum_size = Vector2(50, 45)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "Sopa"
+
+[node name="Omelete" type="Button" parent="ListaReceitas" unique_id=2116499940]
+custom_minimum_size = Vector2(50, 45)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "Omelete"
+
+[node name="Panqueca" type="Button" parent="ListaReceitas" unique_id=289379560]
+custom_minimum_size = Vector2(50, 45)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "Panqueca"
+
+[node name="Detalhes" type="VBoxContainer" parent="." unique_id=1733992505]
+layout_mode = 0
+offset_left = 615.0
+offset_top = 67.0
+offset_right = 1037.0
+offset_bottom = 518.0
+
+[node name="NomeReceita" type="Label" parent="Detalhes" unique_id=1005034541]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42745098, 0.26666668, 0.16862746, 1)
+theme_override_font_sizes/font_size = 48
+
+[node name="Tempo" type="Label" parent="Detalhes" unique_id=536855742]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42745098, 0.26666668, 0.16862746, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Ingredientes" type="Label" parent="Detalhes" unique_id=1798067912]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42745098, 0.26666668, 0.16862746, 1)
+theme_override_constants/line_spacing = 5
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[node name="Cozinhar" type="Button" parent="Detalhes" unique_id=1846201733]
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_hover_color = Color(0.9722312, 0.7542833, 0.7682782, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "  Cozinhar esta receita  "
+
+[node name="voltar" type="Button" parent="." unique_id=1985118621]
+custom_minimum_size = Vector2(15, 25)
+layout_mode = 0
+offset_left = 92.0
+offset_top = 469.0
+offset_right = 201.0
+offset_bottom = 514.0
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_hover_color = Color(0.9722312, 0.7542833, 0.7682782, 1)
+theme_override_colors/font_disabled_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.76015854, 0.8038238, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.69411767, 0.4, 0.32156864, 1)
+theme_override_constants/h_separation = 8
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "voltar
+"
+
+[connection signal="pressed" from="Detalhes/Cozinhar" to="." method="_on_cozinhar_pressed"]
+[connection signal="pressed" from="voltar" to="." method="_on_voltar_pressed"]

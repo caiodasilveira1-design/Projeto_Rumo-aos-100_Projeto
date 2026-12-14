@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dltehqiqs1g6d"
-path="res://.godot/imported/ADELIA.otf-40cf175e568bf0d604d3cd5f9792e867.fontdata"
+path="res://.godot/imported/ADELIA.otf-349f06e7df8487f618aee9fb05c0a5bc.fontdata"
 
 [deps]
 
-source_file="res://imagens do chat/ADELIA.otf"
-dest_files=["res://.godot/imported/ADELIA.otf-40cf175e568bf0d604d3cd5f9792e867.fontdata"]
+source_file="res://fontes/ADELIA.otf"
+dest_files=["res://.godot/imported/ADELIA.otf-349f06e7df8487f618aee9fb05c0a5bc.fontdata"]
 
 [params]
 

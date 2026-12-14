@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://d4cniit8teqfh"]
+[gd_scene format=3 uid="uid://dl1mqco8xii5x"]
 
-[ext_resource type="Texture2D" uid="uid://b48io20618kyy" path="res://imagens do chat/receitas.png" id="1_6jfok"]
+[ext_resource type="Texture2D" path="res://imagens do chat/receitas.png" id="1_6jfok"]
 [ext_resource type="Script" uid="uid://dibs1xdrjj52v" path="res://scripts/receitas.gd" id="2_qa5b1"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=497034636]

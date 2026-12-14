@@ -3,7 +3,10 @@ extends Control
 var receita_escolhida: String = ""
 
 
-var receitas = {
+## Catálogo de receitas. É uma constante para que outras cenas (como a
+## esteira) possam ler os ingredientes com:
+##   preload("res://scripts/CatalogooReceitas.gd").RECEITAS
+const RECEITAS := {
 	"Salada": {
 		"nome": "Salada colorida",
 		"tempo": "Tempo: 20 minutos",
@@ -36,10 +39,12 @@ var receitas = {
 			"Ovos",
 			"Farinha de trigo",
 			"Açúcar",
-            "Óleo"
+			"Óleo"
 		]
 	}
 }
+
+var receitas = RECEITAS
 
 func _ready():
 	$ListaReceitas/Salada.pressed.connect(func(): mostrar_receita("Salada"))
@@ -60,6 +65,17 @@ func mostrar_receita(id_receita: String):
 
 	$Detalhes/Ingredientes.text = texto_ingredientes
 
+	receita_escolhida = id_receita
+	$Detalhes/Cozinhar.visible = true
+
+
+## Guarda a receita escolhida e vai para a fase da esteira.
+func _on_cozinhar_pressed():
+	if receita_escolhida == "":
+		return
+	get_node("/root/Dados").receita_escolhida = receita_escolhida
+	get_tree().change_scene_to_file("res://cenas/esteira.tscn")
+
 
 func _on_voltar_pressed():
-		get_tree().change_scene_to_file("res://jogos.tscn")
+		get_tree().change_scene_to_file("res://cenas/jogos.tscn")

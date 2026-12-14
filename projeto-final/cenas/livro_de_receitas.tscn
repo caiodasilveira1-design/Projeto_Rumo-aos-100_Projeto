@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://u4b87oy1vq5w"]
 
-[ext_resource type="Texture2D" uid="uid://cejb1rh7xgw7o" path="res://imagens do chat/livro de receitas.png" id="1_p2tgp"]
+[ext_resource type="Texture2D" uid="uid://cejb1rh7xgw7o" path="res://imagens/livro de receitas.png" id="1_p2tgp"]
 [ext_resource type="Script" uid="uid://dk3yg34jyu6jp" path="res://scripts/CatalogooReceitas.gd" id="1_wlxxy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wlxxy"]
@@ -104,6 +104,19 @@ theme_override_constants/line_spacing = 5
 theme_override_font_sizes/font_size = 22
 autowrap_mode = 2
 
+[node name="Cozinhar" type="Button" parent="Detalhes" unique_id=1846201733]
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_focus_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_pressed_color = Color(0.972549, 0.8745098, 0.65882355, 1)
+theme_override_colors/font_hover_color = Color(0.9722312, 0.7542833, 0.7682782, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_wlxxy")
+text = "  Cozinhar esta receita  "
+
 [node name="voltar" type="Button" parent="." unique_id=1985118621]
 custom_minimum_size = Vector2(15, 25)
 layout_mode = 0
@@ -124,3 +137,4 @@ text = "voltar
 "
 
 [connection signal="pressed" from="voltar" to="." method="_on_voltar_pressed"]
+[connection signal="pressed" from="Detalhes/Cozinhar" to="." method="_on_cozinhar_pressed"]

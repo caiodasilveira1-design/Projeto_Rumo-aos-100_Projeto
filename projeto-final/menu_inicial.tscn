@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bee4bwmyhbxbb"]
+[gd_scene format=3 uid="uid://dig2k3meum1wv"]
 
-[ext_resource type="Texture2D" uid="uid://b0sapugcxx4h7" path="res://imagens do chat/Menu inicial.png" id="1_u4fxu"]
+[ext_resource type="Texture2D" path="res://imagens do chat/Menu inicial.png" id="1_u4fxu"]
 [ext_resource type="Script" uid="uid://d1abcl77unkxa" path="res://scripts/menu_inicial.gd" id="2_3exob"]
 
 [sub_resource type="FontVariation" id="FontVariation_m0fcn"]

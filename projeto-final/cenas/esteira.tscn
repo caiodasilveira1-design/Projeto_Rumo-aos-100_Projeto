@@ -1,8 +1,24 @@
 [gd_scene format=3 uid="uid://c1uivh6ayls2w"]
 
-[ext_resource type="Texture2D" uid="uid://d05iqt0821g61" path="res://imagens do chat/esteira.png" id="1_hhedt"]
+[ext_resource type="Texture2D" uid="uid://d05iqt0821g61" path="res://imagens/esteira.png" id="1_hhedt"]
+[ext_resource type="Script" uid="uid://foa11y365ov7" path="res://scripts/esteira.gd" id="2_ls025"]
 
-[node name="Sprite2D" type="Sprite2D" unique_id=2048948155]
-position = Vector2(577, 325.75)
-scale = Vector2(0.6866029, 0.6859724)
+[node name="esteira" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ls025")
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("1_hhedt")
+expand_mode = 1

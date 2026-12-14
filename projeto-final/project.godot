@@ -17,6 +17,8 @@ config/features=PackedStringArray("4.7", "Mobile")
 [autoload]
 
 Dados="*res://scripts/dados.gd"
+Config="*res://scripts/config.gd"
+Sons="*res://scripts/sons.gd"
 
 [display]
 

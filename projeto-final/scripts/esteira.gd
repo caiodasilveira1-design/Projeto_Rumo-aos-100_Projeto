@@ -257,6 +257,7 @@ func _item_saiu(item: Button) -> void:
 	item.queue_free()
 	if item.correto and not coletados.has(item.nome_ingrediente):
 		total_perdidos += 1
+		Sons.tocar("aviso")
 		_registrar_engano("%s passou! Fique de olho, ele vai voltar." % item.nome_ingrediente)
 
 
@@ -267,6 +268,7 @@ func _ao_tocar_item(item: Button) -> void:
 		coletados.append(item.nome_ingrediente)
 		total_acertos += 1
 		item.marcar_acerto(_posicao_caixa(true))
+		Sons.tocar("ingrediente_certo", true)
 		_marcar_chip(item.nome_ingrediente)
 		_atualizar_contador()
 		_mostrar_feedback("Muito bem! %s faz parte da receita." % item.nome_ingrediente, COR_ACERTO)
@@ -276,6 +278,7 @@ func _ao_tocar_item(item: Button) -> void:
 	else:
 		total_toques_errados += 1
 		item.marcar_erro(_posicao_caixa(false))
+		Sons.tocar("aviso")
 		_registrar_engano("%s não faz parte desta receita." % item.nome_ingrediente)
 
 
@@ -308,6 +311,8 @@ func _mostrar_conclusao() -> void:
 		receita["nome"], total_acertos, total_toques_errados + total_perdidos]
 	painel_erros.visible = false
 	painel_conclusao.visible = true
+	Sons.tocar("receita_concluida")
+	Sons.abaixar_musica(2.0)
 
 
 # ================================================================ navegação

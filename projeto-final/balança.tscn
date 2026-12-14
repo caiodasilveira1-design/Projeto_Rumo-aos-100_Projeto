@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://jn6so0osei8i"]
-
-[ext_resource type="Texture2D" path="res://imagens do chat/balança.png" id="1_x08xy"]
-
-[node name="balança" type="Sprite2D" unique_id=976064482]
-position = Vector2(576.3125, 327.00003)
-scale = Vector2(0.7548015, 0.71289057)
-texture = ExtResource("1_x08xy")

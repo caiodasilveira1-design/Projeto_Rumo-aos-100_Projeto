@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://bngfg72m1mude"]
 
-[ext_resource type="Script" uid="uid://dfvtyaibswb1f" path="res://scripts/configurações.gd" id="2_kxp2l"]
+[ext_resource type="Script" uid="uid://dfvtyaibswb1f" path="res://scripts/configurações.gd" id="1_conf"]
+[ext_resource type="Texture2D" path="res://imagens/configurações.png" id="2_fundo"]
 
-[node name="configurações" type="Control" unique_id=266589730]
+[node name="configurações" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_left = 571.0
-offset_top = 332.00003
-offset_right = 571.0
-offset_bottom = 332.00003
-scale = Vector2(0.91613925, 0.7704626)
-script = ExtResource("2_kxp2l")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_conf")
 
-[node name="voltar" type="Button" parent="." unique_id=337830534]
-layout_mode = 0
-offset_left = 457.35397
-offset_top = 263.80255
-offset_right = 511.35397
-offset_bottom = 294.80255
-text = "voltar
-"
-
-[connection signal="pressed" from="voltar" to="." method="_on_voltar_pressed"]
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_fundo")
+expand_mode = 1
+stretch_mode = 6

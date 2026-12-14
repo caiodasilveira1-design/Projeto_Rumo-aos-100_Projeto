@@ -129,6 +129,9 @@ func _rodar() -> void:
 	_ok(fase.id_receita == "Omelete" and fase.em_jogo, "escolher Omelete no painel inicia a fase")
 
 	print("\n== Resultado: ", "TUDO OK" if falhas == 0 else "%d FALHA(S)" % falhas)
+	# Para os sons e espera um quadro antes de sair (senão: "leaked at exit")
+	root.get_node("Sons").parar_tudo()
+	await process_frame
 	quit(falhas)
 
 
@@ -182,7 +185,7 @@ func _testar_receita(id: String, usar_toque_nos_acertos: bool) -> void:
 		var nome_errado: String = errado.nome_ingrediente
 		await _tocar(errado.centro_global(), false)
 		_ok(errado.resolvido and errado.icone.marca == "erro", "'%s' marcado com X vermelho" % nome_errado)
-		_ok(fase.coletados.is_empty() and fase.erros == 1, "ingrediente errado NÃO foi aceito")
+		_ok(fase.coletados.is_empty() and fase.total_toques_errados == 1, "ingrediente errado NÃO foi aceito")
 		_ok(fase.lbl_contador.text == "Ingredientes: 0/%d" % n, "contador continua 0/%d" % n)
 		_ok("não faz parte" in fase.lbl_feedback.text, "mensagem de erro: '%s'" % fase.lbl_feedback.text)
 
@@ -210,7 +213,8 @@ func _testar_receita(id: String, usar_toque_nos_acertos: bool) -> void:
 		_ok(fase.total_perdidos == perdidos_antes + 1, "'%s' passou e foi contado como perdido" % nome_passou)
 		_ok(not fase.coletados.has(nome_passou), "ingrediente que passou continua pendente")
 		_ok("passou" in fase.lbl_feedback.text, "aviso: '%s'" % fase.lbl_feedback.text)
-	_ok(fase.erros == 2, "2 enganos registrados")
+	# (algum ingrediente certo pode ter passado sozinho nesse meio tempo)
+	_ok(fase.erros >= 2, "enganos registrados (toque errado + ingrediente que passou)")
 
 	# 4) Terceiro engano -> pausa com Continuar / Tentar de novo
 	var errado2 := await _esperar_item(fase, false)

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://c1uivh6ayls2w"]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://d05iqt0821g61" path="res://imagens do chat/esteira.png" id="1_hhedt"]
+[ext_resource type="Texture2D" uid="uid://d05iqt0821g61" path="res://imagens/esteira.png" id="1_hhedt"]
 
 [node name="Sprite2D" type="Sprite2D" unique_id=2048948155]
 position = Vector2(577, 325.75)

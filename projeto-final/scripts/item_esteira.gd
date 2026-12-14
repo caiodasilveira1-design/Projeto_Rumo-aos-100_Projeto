@@ -27,6 +27,10 @@ func configurar(p_nome: String, p_correto: bool) -> void:
 	nome_ingrediente = p_nome
 	correto = p_correto
 	name = "Item_" + p_nome.validate_node_name()
+	# Ingrediente do jogo, não botão de menu: não segue o tamanho dos botões.
+	add_to_group("sem_ajuste_de_tamanho")
+	# Tem som próprio (acerto ou aviso), tocado pela esteira: sem som de clique.
+	add_to_group("sem_som_de_clique")
 	custom_minimum_size = TAMANHO
 	size = TAMANHO
 	pivot_offset = TAMANHO / 2.0

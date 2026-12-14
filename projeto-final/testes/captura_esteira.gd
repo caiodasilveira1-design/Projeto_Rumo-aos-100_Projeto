@@ -39,4 +39,7 @@ func _rodar() -> void:
 	await create_timer(0.3).timeout
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(ProjectSettings.globalize_path("res://../capturas/livro.png"))
+	# Para os sons e espera um quadro antes de sair (senão: "leaked at exit")
+	root.get_node("Sons").parar_tudo()
+	await process_frame
 	quit()

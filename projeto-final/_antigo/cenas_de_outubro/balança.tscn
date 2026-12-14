@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://c3fsatwlont8d"]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://bgsxcpwspgsly" path="res://imagens do chat/balança.png" id="1_x08xy"]
+[ext_resource type="Texture2D" uid="uid://bgsxcpwspgsly" path="res://imagens/balança.png" id="1_x08xy"]
 
 [node name="balança" type="Sprite2D" unique_id=976064482]
 position = Vector2(573, 327.00003)
